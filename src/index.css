@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-dvh bg-surface-base font-sans text-ink-primary antialiased;
+  }
+
+  /* Anchored sections land below the sticky header. */
+  [id] {
+    scroll-margin-top: 81px;
+  }
+
+  ::selection {
+    @apply bg-brand-primary text-white;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
