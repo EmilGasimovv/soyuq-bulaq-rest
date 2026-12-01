@@ -70,7 +70,7 @@ function HighlightCard({ highlight, variants }: { readonly highlight: AboutHighl
       )}
     >
       <div className="min-w-0">
-        <h3 className="font-serif text-xl leading-7 text-ink-primary sm:text-[21px]">{highlight.title}</h3>
+        <h3 className="text-xl leading-7 text-ink-primary sm:text-[21px]">{highlight.title}</h3>
         <p className="mt-2 text-[13px] leading-[22px] text-ink-body">{highlight.description}</p>
       </div>
       <Icon
@@ -116,7 +116,7 @@ export function AboutSection({ content = ABOUT_CONTENT, className }: AboutSectio
             <motion.h2
               id={headingId}
               variants={item}
-              className="mt-8 max-w-[620px] font-serif text-4xl font-normal leading-[1.2] text-brand-primary sm:text-5xl sm:leading-[60px]"
+              className="mt-8 max-w-[620px] text-4xl font-normal leading-[1.2] text-brand-primary sm:text-5xl sm:leading-[60px]"
             >
               {content.title}
             </motion.h2>

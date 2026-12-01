@@ -111,7 +111,7 @@ function DishCard({
             <p className="shrink-0 text-xs leading-4 text-[#727974] tabular-nums">{dish.meta}</p>
           </div>
 
-          <h3 id={titleId} className="mt-2 font-serif text-[22px] leading-7 text-ink-primary sm:text-2xl sm:leading-8">
+          <h3 id={titleId} className="mt-2 text-[22px] leading-7 text-ink-primary sm:text-2xl sm:leading-8">
             {dish.title}
           </h3>
 

@@ -67,7 +67,7 @@ export function MenuSection({ content = MENU_CONTENT, className }: MenuSectionPr
           <motion.h2
             id={headingId}
             variants={item}
-            className="mt-5 font-serif text-4xl font-normal leading-[1.15] text-brand-primary sm:text-5xl sm:leading-[56px]"
+            className="mt-5 text-4xl font-normal leading-[1.15] text-brand-primary sm:text-5xl sm:leading-[56px]"
           >
             {content.title}
           </motion.h2>

@@ -1,5 +1,4 @@
 import type { Config } from 'tailwindcss';
-import defaultTheme from 'tailwindcss/defaultTheme';
 
 /**
  * Design tokens.
@@ -39,8 +38,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', ...defaultTheme.fontFamily.serif],
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        sans: ['Arial', 'Helvetica', 'sans-serif'],
       },
       backgroundImage: {
         // SVG hero overlay: #1C1C17 at 85% → 40% → 20% (bottom → top)

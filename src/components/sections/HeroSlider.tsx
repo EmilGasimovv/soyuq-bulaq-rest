@@ -74,9 +74,9 @@ function HeroSlideImage({ slide, eager, zoomMs }: HeroSlideImageProps) {
 }
 
 /**
- * Full-bleed hero stage (1280×800 design). Crossfading slides with a subtle
- * zoom and scroll parallax, a dark bottom scrim, and the glass "01 / 04"
- * control pill bottom-right. Supports buttons, ←/→ keys and touch swipe.
+ * Full-viewport hero stage. Crossfading slides with a subtle zoom and scroll
+ * parallax, a dark bottom scrim, and transparent prev/next arrows on the
+ * edges. Supports buttons, ←/→ keys and touch swipe.
  */
 export function HeroSlider({
   slides = HERO_SLIDES,
@@ -87,7 +87,7 @@ export function HeroSlider({
   const prefersReducedMotion = useReducedMotion() ?? false;
   const inView = useInView(sectionRef, { amount: 0.35 });
 
-  const { index, count, direction, isAutoplaying, next, prev, pause, resume, swipeHandlers } =
+  const { index, count, isAutoplaying, next, prev, pause, resume, swipeHandlers } =
     useSlider({
       count: slides.length,
       autoplayMs: prefersReducedMotion ? null : autoplayMs,
@@ -123,9 +123,9 @@ export function HeroSlider({
       onBlur={handleBlur}
       {...swipeHandlers}
       className={cn(
-        'relative isolate w-full touch-pan-y overflow-hidden bg-surface-sunken',
-        // 1280×800 stage; fills the viewport under the header, within sane bounds.
-        'h-[clamp(520px,calc(100svh-theme(height.header)),800px)]',
+        'group/hero relative isolate w-full touch-pan-y overflow-hidden bg-surface-sunken',
+        // Fills the whole viewport; the fixed translucent navbar sits on top of it.
+        'h-svh min-h-[520px]',
         className,
       )}
     >
@@ -160,14 +160,11 @@ export function HeroSlider({
 
       {count > 1 && (
         <HeroSliderControls
-          index={index}
-          count={count}
-          direction={direction}
           onPrev={prev}
           onNext={next}
           prevLabel={HERO_LABELS.prev}
           nextLabel={HERO_LABELS.next}
-          className="absolute bottom-6 right-4 z-10 sm:bottom-8 sm:right-10 xl:right-20"
+          className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2"
         />
       )}
     </section>

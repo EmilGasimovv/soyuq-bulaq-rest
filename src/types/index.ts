@@ -14,13 +14,6 @@ export interface BrandInfo {
   readonly homeLabel: string;
 }
 
-export interface ProfileMenuItem {
-  readonly id: string;
-  readonly label: string;
-  readonly description?: string;
-  readonly icon: LucideIcon;
-}
-
 export interface ReservationSpaceOption {
   readonly value: string;
   readonly label: string;

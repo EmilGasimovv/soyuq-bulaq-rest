@@ -145,7 +145,7 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
                   >
                     <CheckCircle2 className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
                   </motion.span>
-                  <h2 id={titleId} className="mt-5 font-serif text-3xl font-medium text-brand-primary">
+                  <h2 id={titleId} className="mt-5 text-3xl font-medium text-brand-primary">
                     Rezerviniz qəbul edildi
                   </h2>
                   <p id={descriptionId} className="mt-2 max-w-sm text-sm text-ink-muted">
@@ -182,7 +182,7 @@ export function ReserveModal({ open, onClose }: ReserveModalProps) {
                   className="flex min-h-0 flex-col"
                 >
                   <div className="border-b border-border-subtle px-6 pb-5 pt-7 sm:px-8">
-                    <h2 id={titleId} className="font-serif text-3xl font-medium text-brand-primary">
+                    <h2 id={titleId} className="text-3xl font-medium text-brand-primary">
                       Rezerv et
                     </h2>
                     <p id={descriptionId} className="mt-1 text-sm text-ink-muted">

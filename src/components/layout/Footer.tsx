@@ -101,7 +101,7 @@ export function Footer({ content = FOOTER_CONTENT, className }: FooterProps) {
               }}
               aria-label={BRAND.homeLabel}
               className={cn(
-                'inline-block font-serif text-2xl font-medium leading-none text-brand-primary transition-opacity hover:opacity-80',
+                'inline-block text-2xl font-medium leading-none text-brand-primary transition-opacity hover:opacity-80',
                 FOCUS_RING,
               )}
             >

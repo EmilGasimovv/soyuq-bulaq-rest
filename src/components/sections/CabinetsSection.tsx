@@ -89,7 +89,7 @@ function CabinetCard({
         <CabinetPhoto cabinet={cabinet} />
 
         <div className="flex flex-1 flex-col px-6 pb-7 pt-8 sm:px-7">
-          <h3 id={titleId} className="font-serif text-[28px] leading-9 text-ink-primary">
+          <h3 id={titleId} className="text-[28px] leading-9 text-ink-primary">
             {cabinet.title}
           </h3>
           <p className="mt-4 text-[13px] leading-[22px] text-ink-body">{cabinet.description}</p>
@@ -159,7 +159,7 @@ export function CabinetsSection({ content = CABINETS_CONTENT, onReserve, classNa
           <motion.h2
             id={headingId}
             variants={item}
-            className="mt-5 font-serif text-4xl font-normal leading-[1.2] text-brand-primary sm:text-5xl sm:leading-[56px]"
+            className="mt-5 text-4xl font-normal leading-[1.2] text-brand-primary sm:text-5xl sm:leading-[56px]"
           >
             {content.title}
           </motion.h2>

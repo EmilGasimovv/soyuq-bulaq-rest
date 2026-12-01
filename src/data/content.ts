@@ -1,5 +1,4 @@
 import {
-  CalendarCheck,
   Camera,
   Clock,
   Droplet,
@@ -7,10 +6,8 @@ import {
   Flame,
   House,
   Leaf,
-  LogIn,
   MapPin,
   Phone,
-  UserRound,
 } from 'lucide-react';
 import type {
   AboutContent,
@@ -20,7 +17,6 @@ import type {
   FooterContent,
   HeroSlide,
   NavItem,
-  ProfileMenuItem,
   ReservationSpaceOption,
   MenuContent,
   VenueContent,
@@ -53,17 +49,6 @@ const INSTAGRAM = {
 } as const;
 
 export const NAV_CTA_LABEL = 'Rezerv et';
-
-export const PROFILE_MENU_ITEMS: readonly ProfileMenuItem[] = [
-  {
-    id: 'bookings',
-    label: 'Rezervasiyalarım',
-    description: 'Aktiv və keçmiş rezervlər',
-    icon: CalendarCheck,
-  },
-  { id: 'account', label: 'Hesabım', description: 'Şəxsi məlumatlar', icon: UserRound },
-  { id: 'sign-in', label: 'Daxil ol', icon: LogIn },
-] as const;
 
 /**
  * TODO(content): confirm the real list of bookable spaces with the client —

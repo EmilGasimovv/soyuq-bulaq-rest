@@ -70,7 +70,7 @@ export function MobileMenu({
           className="fixed inset-0 z-drawer flex flex-col bg-surface-base"
         >
           <div className="flex h-16 items-center justify-between border-b border-border-outline/30 px-4 sm:px-6">
-            <span className="font-serif text-2xl font-medium text-brand-primary">{brandName}</span>
+            <span className="text-2xl font-medium text-brand-primary">{brandName}</span>
             <button
               type="button"
               onClick={onClose}
@@ -95,7 +95,7 @@ export function MobileMenu({
                         onNavigate(navItem.id);
                       }}
                       className={cn(
-                        'flex items-baseline gap-4 border-b border-border-outline/25 py-5 font-serif text-[32px] leading-none text-ink-primary transition-colors',
+                        'flex items-baseline gap-4 border-b border-border-outline/25 py-5 text-[32px] leading-none text-ink-primary transition-colors',
                         'hover:text-brand-primary focus-visible:text-brand-primary focus-visible:outline-none',
                         isActive && 'text-brand-primary',
                       )}

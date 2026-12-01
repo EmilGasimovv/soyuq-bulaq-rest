@@ -117,7 +117,7 @@ export function VenueSection({ content = VENUE_CONTENT, className }: VenueSectio
           <motion.h2
             id={headingId}
             variants={item}
-            className="mt-5 max-w-[500px] font-serif text-4xl font-normal leading-[1.15] text-brand-primary sm:text-5xl sm:leading-[56px]"
+            className="mt-5 max-w-[500px] text-4xl font-normal leading-[1.15] text-brand-primary sm:text-5xl sm:leading-[56px]"
           >
             {content.title}
           </motion.h2>

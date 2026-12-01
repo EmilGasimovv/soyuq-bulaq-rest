@@ -26,8 +26,7 @@ You are a Senior Frontend Engineer and UI/UX Architect. Your objective is to bui
 - `border-subtle`: `rgba(50, 83, 70, 0.15)`
 
 ### Typography
-- **Display / Headings (`font-serif`):** *Cormorant Garamond* or *Playfair Display* (refined, high-contrast serif).
-- **UI / Body / Nav (`font-sans`):** *Plus Jakarta Sans* or *Inter* (clean, modern sans-serif).
+- **All text (headings, body, nav):** *Arial* (`font-sans` → `Arial, Helvetica, sans-serif`). No serif fonts, no web fonts — per client request.
 - **Numerical Indicators (`01 / 04`):** `tabular-nums` (prevents layout jitter during slide transitions).
 
 ## 4. Directory Structure (Clean Architecture)
