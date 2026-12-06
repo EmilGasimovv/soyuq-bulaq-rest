@@ -30,7 +30,6 @@ export const BRAND: BrandInfo = {
 /** Order and labels match the navbar in the SVG mockup. */
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'haqqimizda', label: 'Haqqımızda', href: '#haqqimizda' },
-  { id: 'kabinetler', label: 'Kabinetlər', href: '#kabinetler' },
   { id: 'mekan', label: 'Məkan', href: '#mekan' },
   { id: 'menyu', label: 'Menyu haqqında', href: '#menyu' },
   { id: 'elaqe', label: 'Əlaqə', href: '#elaqe' },
@@ -477,7 +476,6 @@ export const FOOTER_CONTENT: FooterContent = {
   navTitle: 'Bölmələr',
   navLinks: [
     { id: 'haqqimizda', label: 'Haqqımızda' },
-    { id: 'kabinetler', label: 'Özəl Dağ Kabinetləri' },
     { id: 'mekan', label: 'Məkan və Təbiət' },
     { id: 'menyu', label: 'Mövsümi Qastronomiya' },
     { id: 'elaqe', label: 'Əlaqə & Marşrut' },

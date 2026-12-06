@@ -3,7 +3,6 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { ReserveModal } from '@/components/modals/ReserveModal';
 import { AboutSection } from '@/components/sections/AboutSection';
-import { CabinetsSection } from '@/components/sections/CabinetsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { HeroSlider } from '@/components/sections/HeroSlider';
 import { MenuSection } from '@/components/sections/MenuSection';
@@ -28,7 +27,6 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSlider />
         <AboutSection />
-        <CabinetsSection onReserve={openReserve} />
         <VenueSection />
         <MenuSection />
         <ContactSection />
