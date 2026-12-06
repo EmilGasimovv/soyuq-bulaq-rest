@@ -71,22 +71,22 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: 'hall',
     label: 'Əsas zal',
-    image: { src: '/images/hero/slide-01.jpg', alt: 'Soyuqbulaq restoranının əsas zalı' },
+    image: { src: '/images/hero/main photo 1.jpg', alt: 'Soyuqbulaq restoranının əsas zalı' },
   },
   {
     id: 'cabinet',
     label: 'Kabinetlər',
-    image: { src: '/images/hero/slide-02.jpg', alt: 'Qonaqlar üçün özəl kabinet' },
+    image: { src: '/images/hero/main photo 2.jpg', alt: 'Qonaqlar üçün özəl kabinet' },
   },
   {
     id: 'terrace',
     label: 'Terras',
-    image: { src: '/images/hero/slide-03.jpg', alt: 'Açıq havada terras' },
+    image: { src: '/images/hero/main photo 3.jpg', alt: 'Açıq havada terras' },
   },
   {
     id: 'cuisine',
     label: 'Mətbəx',
-    image: { src: '/images/hero/slide-04.jpg', alt: 'Milli mətbəxdən təqdimat' },
+    image: { src: '/images/hero/main photo 4.jpg', alt: 'Milli mətbəxdən təqdimat' },
   },
 ] as const;
 
