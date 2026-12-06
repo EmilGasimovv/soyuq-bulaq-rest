@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { UtensilsCrossed } from 'lucide-react';
 import type { MenuCategoryId, MenuDish } from '@/types';
 import { cn } from '@/utils/cn';
@@ -75,15 +75,18 @@ function DishCard({
   readonly index: number;
   readonly variants: Variants;
 }) {
+  const revealRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(revealRef, { once: true, amount: 0.08, margin: '-40px 0px' });
+
   return (
     <motion.li
+      ref={revealRef}
       layout="position"
       custom={index}
       variants={variants}
       initial="hidden"
-      whileInView="visible"
+      animate={inView ? 'visible' : 'hidden'}
       exit="exit"
-      viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
       className="h-full"
     >
       <article

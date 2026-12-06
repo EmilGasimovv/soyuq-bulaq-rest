@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { ABOUT_CONTENT } from '@/data/content';
 import type { AboutContent, AboutHighlight, ResponsiveImage } from '@/types';
@@ -33,6 +33,8 @@ const photoVariants: Variants = {
 function AboutImage({ image, caption }: { readonly image: ResponsiveImage; readonly caption: string }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState<boolean>(false);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(revealRef, { once: true, amount: 0.08, margin: '-40px 0px' });
 
   // Cached images can finish before React attaches `onLoad`.
   useEffect(() => {
@@ -42,10 +44,10 @@ function AboutImage({ image, caption }: { readonly image: ResponsiveImage; reado
   return (
     <figure className="group relative aspect-[438/320] overflow-hidden rounded-lg bg-surface-muted shadow-frame">
       <motion.div
+        ref={revealRef}
         variants={photoVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
+        animate={inView ? 'visible' : 'hidden'}
       >
         <img
           ref={imgRef}

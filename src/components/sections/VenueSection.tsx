@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { VENUE_CONTENT } from '@/data/content';
 import type { VenueContent, VenueGalleryItem } from '@/types';
@@ -52,6 +52,8 @@ const TILE_SIZES: Record<VenueGalleryItem['size'], string> = {
 function GalleryTile({ item, variants, index }: { readonly item: VenueGalleryItem; readonly variants: Variants; readonly index: number }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState<boolean>(false);
+  const revealRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(revealRef, { once: true, amount: 0.08, margin: '-40px 0px' });
 
   // Cached images can finish before React attaches `onLoad`.
   useEffect(() => {
@@ -60,11 +62,11 @@ function GalleryTile({ item, variants, index }: { readonly item: VenueGalleryIte
 
   return (
     <motion.li
+      ref={revealRef}
       custom={index}
       variants={variants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
+      animate={inView ? 'visible' : 'hidden'}
       className={cn('min-w-0', item.size === 'wide' && 'sm:col-span-2')}
     >
       <figure

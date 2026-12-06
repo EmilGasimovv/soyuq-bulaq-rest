@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { MessageSquareText, Users } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { CABINETS_CONTENT } from '@/data/content';
@@ -86,14 +86,16 @@ function CabinetCard({
   readonly index: number;
 }) {
   const titleId = `cabinet-${cabinet.id}-title`;
+  const revealRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(revealRef, { once: true, amount: 0.08, margin: '-40px 0px' });
 
   return (
     <motion.li
+      ref={revealRef}
       custom={index}
       variants={variants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
+      animate={inView ? 'visible' : 'hidden'}
       className="h-full"
     >
       <article
