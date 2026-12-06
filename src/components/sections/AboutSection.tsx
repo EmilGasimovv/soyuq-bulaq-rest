@@ -25,6 +25,11 @@ const itemVariants: Variants = {
 
 const staticVariants: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } };
 
+const photoVariants: Variants = {
+  hidden: { opacity: 0, x: -140 },
+  visible: { opacity: 1, x: 0, transition: { duration: 1.25, ease: EASE } },
+};
+
 function AboutImage({ image, caption }: { readonly image: ResponsiveImage; readonly caption: string }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState<boolean>(false);
@@ -36,21 +41,23 @@ function AboutImage({ image, caption }: { readonly image: ResponsiveImage; reado
 
   return (
     <figure className="group relative aspect-[438/320] overflow-hidden rounded-lg bg-surface-muted shadow-frame">
-      <img
-        ref={imgRef}
-        src={image.src}
-        srcSet={image.srcSet}
-        sizes="(min-width: 1024px) 438px, 100vw"
-        alt={image.alt}
-        loading="lazy"
-        decoding="async"
-        onLoad={() => setLoaded(true)}
-        className={cn(
-          'h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out',
-          'group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100',
-          loaded ? 'opacity-100' : 'opacity-0',
-        )}
-      />
+      <motion.div variants={photoVariants}>
+        <img
+          ref={imgRef}
+          src={image.src}
+          srcSet={image.srcSet}
+          sizes="(min-width: 1024px) 438px, 100vw"
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            'h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out',
+            'group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100',
+            loaded ? 'opacity-100' : 'opacity-0',
+          )}
+        />
+      </motion.div>
       <figcaption className="absolute bottom-2 left-4 rounded-sm bg-surface-chip px-4 py-1 text-[11px] font-semibold uppercase leading-4 tracking-[0.08em] text-brand-primary backdrop-blur-[4px]">
         {caption}
       </figcaption>

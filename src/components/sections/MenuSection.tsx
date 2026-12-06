@@ -98,8 +98,6 @@ export function MenuSection({ content = MENU_CONTENT, className }: MenuSectionPr
         <MenuDishGrid
           dishes={content.dishes}
           category={category}
-          askLabel={content.askLabel}
-          whatsappNumber={content.whatsappNumber}
           emptyLabel={content.emptyLabel}
           labelledBy={headingId}
           className="mt-8"

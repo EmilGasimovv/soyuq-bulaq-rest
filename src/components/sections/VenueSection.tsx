@@ -18,8 +18,15 @@ const groupVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+  hidden: (index: number) => ({
+    opacity: 0,
+    x: index % 2 === 0 ? -140 : 140,
+  }),
+  visible: (index: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 1.25, ease: EASE, delay: Math.min(index, 5) * 0.14 },
+  }),
 };
 
 const staticVariants: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } };
@@ -40,7 +47,7 @@ const TILE_SIZES: Record<VenueGalleryItem['size'], string> = {
   standard: '(min-width: 1024px) 363px, (min-width: 640px) 50vw, 100vw',
 };
 
-function GalleryTile({ item, variants }: { readonly item: VenueGalleryItem; readonly variants: Variants }) {
+function GalleryTile({ item, variants, index }: { readonly item: VenueGalleryItem; readonly variants: Variants; readonly index: number }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState<boolean>(false);
 
@@ -50,7 +57,7 @@ function GalleryTile({ item, variants }: { readonly item: VenueGalleryItem; read
   }, []);
 
   return (
-    <motion.li variants={variants} className={cn('min-w-0', item.size === 'wide' && 'sm:col-span-2')}>
+    <motion.li custom={index} variants={variants} className={cn('min-w-0', item.size === 'wide' && 'sm:col-span-2')}>
       <figure
         className={cn(
           'group relative h-full w-full overflow-hidden rounded-lg bg-surface-sunken shadow-frame',
@@ -72,14 +79,6 @@ function GalleryTile({ item, variants }: { readonly item: VenueGalleryItem; read
             loaded ? 'opacity-100' : 'opacity-0',
           )}
         />
-        {/* SVG scrim: #1C1C17 at 70% (bottom) fading to 0% at mid-height. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-primary/70 via-ink-primary/0 via-50% to-transparent transition-opacity duration-500 group-hover:opacity-90"
-        />
-        <figcaption className="absolute inset-x-4 bottom-4 text-sm font-medium leading-5 text-surface-base transition-transform duration-500 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-          {item.caption}
-        </figcaption>
       </figure>
     </motion.li>
   );
@@ -135,8 +134,8 @@ export function VenueSection({ content = VENUE_CONTENT, className }: VenueSectio
           aria-label={`${content.eyebrow} — qalereya`}
           className="mt-[52px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {content.gallery.map((galleryItem) => (
-            <GalleryTile key={galleryItem.id} item={galleryItem} variants={item} />
+          {content.gallery.map((galleryItem, index) => (
+            <GalleryTile key={galleryItem.id} item={galleryItem} index={index} variants={item} />
           ))}
         </motion.ul>
       </Container>

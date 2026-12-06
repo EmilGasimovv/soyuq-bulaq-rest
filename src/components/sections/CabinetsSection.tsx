@@ -20,8 +20,15 @@ const groupVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+  hidden: (index: number) => ({
+    opacity: 0,
+    x: index % 2 === 0 ? -140 : 140,
+  }),
+  visible: (index: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 1.25, ease: EASE, delay: Math.min(index, 5) * 0.14 },
+  }),
 };
 
 const staticVariants: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } };
@@ -68,16 +75,18 @@ function CabinetCard({
   ctaLabel,
   onReserve,
   variants,
+  index,
 }: {
   readonly cabinet: CabinetCardData;
   readonly ctaLabel: string;
   readonly onReserve: (cabinetId: string) => void;
   readonly variants: Variants;
+  readonly index: number;
 }) {
   const titleId = `cabinet-${cabinet.id}-title`;
 
   return (
-    <motion.li variants={variants} className="h-full">
+    <motion.li custom={index} variants={variants} className="h-full">
       <article
         aria-labelledby={titleId}
         className={cn(
@@ -176,13 +185,14 @@ export function CabinetsSection({ content = CABINETS_CONTENT, onReserve, classNa
           viewport={{ once: true, amount: 0.1 }}
           className="mt-14 grid gap-7 md:grid-cols-2"
         >
-          {content.cabinets.map((cabinet) => (
+          {content.cabinets.map((cabinet, index) => (
             <CabinetCard
               key={cabinet.id}
               cabinet={cabinet}
               ctaLabel={content.ctaLabel}
               onReserve={onReserve}
               variants={item}
+              index={index}
             />
           ))}
         </motion.ul>
