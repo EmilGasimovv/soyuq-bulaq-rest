@@ -54,11 +54,11 @@ export function Navbar({ onReserve }: NavbarProps) {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           // Fixed so the hero image runs underneath; translucent glass over the photo.
-          'fixed inset-x-0 top-0 z-header border-b backdrop-blur-md backdrop-saturate-150',
-          'transition-[background-color,border-color,box-shadow] duration-300',
+          'fixed inset-x-0 top-0 z-header border-b border-transparent backdrop-saturate-150',
+          'transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300',
           scrolled
-            ? 'border-border-outline/30 bg-surface-base/85 shadow-[0_6px_24px_-12px_rgba(28,28,23,0.18)]'
-            : 'border-white/20 bg-surface-base/55',
+            ? 'border-border-outline/30 bg-surface-base/70 shadow-[0_6px_24px_-12px_rgba(28,28,23,0.18)] backdrop-blur-md'
+            : 'border-transparent bg-transparent backdrop-blur-0',
         )}
       >
         <Container className="flex h-16 items-center lg:h-header">

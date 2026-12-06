@@ -26,8 +26,8 @@ const itemVariants: Variants = {
 const staticVariants: Variants = { hidden: { opacity: 1 }, visible: { opacity: 1 } };
 
 const photoVariants: Variants = {
-  hidden: { opacity: 0, x: -140 },
-  visible: { opacity: 1, x: 0, transition: { duration: 1.25, ease: EASE } },
+  hidden: { opacity: 0, x: -52, y: 28 },
+  visible: { opacity: 1, x: 0, y: 0, transition: { duration: 0.9, ease: EASE } },
 };
 
 function AboutImage({ image, caption }: { readonly image: ResponsiveImage; readonly caption: string }) {
@@ -41,7 +41,12 @@ function AboutImage({ image, caption }: { readonly image: ResponsiveImage; reado
 
   return (
     <figure className="group relative aspect-[438/320] overflow-hidden rounded-lg bg-surface-muted shadow-frame">
-      <motion.div variants={photoVariants}>
+      <motion.div
+        variants={photoVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
+      >
         <img
           ref={imgRef}
           src={image.src}

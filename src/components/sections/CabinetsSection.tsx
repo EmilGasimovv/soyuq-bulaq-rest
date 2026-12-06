@@ -22,12 +22,14 @@ const groupVariants: Variants = {
 const itemVariants: Variants = {
   hidden: (index: number) => ({
     opacity: 0,
-    x: index % 2 === 0 ? -140 : 140,
+    x: index % 2 === 0 ? -52 : 52,
+    y: 28,
   }),
   visible: (index: number) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 1.25, ease: EASE, delay: Math.min(index, 5) * 0.14 },
+    y: 0,
+    transition: { duration: 0.9, ease: EASE, delay: Math.min(index, 5) * 0.1 },
   }),
 };
 
@@ -86,7 +88,14 @@ function CabinetCard({
   const titleId = `cabinet-${cabinet.id}-title`;
 
   return (
-    <motion.li custom={index} variants={variants} className="h-full">
+    <motion.li
+      custom={index}
+      variants={variants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15, margin: '0px 0px -40px 0px' }}
+      className="h-full"
+    >
       <article
         aria-labelledby={titleId}
         className={cn(
